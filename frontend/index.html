@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatRoom - Real-time Chat Application</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Join Screen -->
+        <div id="joinScreen" class="screen active">
+            <div class="join-box">
+                <h1>Welcome to ChatRoom</h1>
+                <p>Join the conversation and chat with others and Gemini AI</p>
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="usernameInput" 
+                        placeholder="Enter your username" 
+                        maxlength="20"
+                        autocomplete="off"
+                    >
+                </div>
+                <button id="joinBtn" class="btn btn-primary">Join Chat</button>
+                <div id="joinError" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div id="chatScreen" class="screen">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="header-content">
+                    <h2>ChatRoom</h2>
+                    <span id="userDisplay" class="user-badge"></span>
+                </div>
+                <button id="leaveBtn" class="btn btn-secondary btn-small">Leave</button>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="messagesContainer" class="messages-container">
+                <div class="welcome-message">
+                    <p>👋 Welcome to ChatRoom!</p>
+                    <p>Tip: Type <strong>@gemini</strong> or <strong>/gemini</strong> followed by your message to chat with Gemini AI</p>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        placeholder="Type a message... (or @gemini for AI chat)"
+                        autocomplete="off"
+                    >
+                    <button id="sendBtn" class="btn btn-send">
+                        <span class="send-icon">➤</span>
+                    </button>
+                </div>
+                <div class="image-picker-row">
+                    <label for="imageInput" class="image-picker-label">Select image:</label>
+                    <input type="file" id="imageInput" accept="image/*">
+                    <button id="sendImageBtn" class="btn btn-image" title="Send selected image">
+                        <span class="send-icon">Send Image</span>
+                    </button>
+                </div>
+                <div class="audio-picker-row">
+                    <label for="audioInput" class="audio-picker-label">Select audio:</label>
+                    <input type="file" id="audioInput" accept="audio/*">
+                    <button id="sendAudioBtn" class="btn btn-audio" title="Send selected audio">
+                        <span class="send-icon">Send Audio</span>
+                    </button>
+                </div>
+                <p class="composer-hint">Choose an image or audio file, then click the matching Send button.</p>
+                <div id="imageDiagnostics" class="image-diagnostics" aria-live="polite"></div>
+                <div id="audioDiagnostics" class="audio-diagnostics" aria-live="polite"></div>
+                <div id="inputError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js?v=7"></script>
+</body>
+</html>
